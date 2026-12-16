@@ -1,0 +1,284 @@
+{
+  "notebook": "ARIA_Enterprise_Intelligence_Platform.ipynb",
+  "run_at": "2026-12-16 16:25",
+  "e2e": {
+    "sql": {
+      "n": 15,
+      "routed_to_analytics": 15,
+      "execution_success": 1.0,
+      "answer_accuracy_end_to_end": 1.0,
+      "answer_accuracy_first_attempt": 1.0,
+      "critic_retries_triggered": 9,
+      "retries_that_fixed_answer": 0,
+      "critic_flags_on_correct_sql": 9,
+      "critic_flags_on_wrong_sql": 0,
+      "critic_missed_wrong_sql": 0,
+      "flagged_then_passed_after_retry": 3
+    },
+    "rag": {
+      "n": 8,
+      "routed_to_rag": 3,
+      "critic_retries_triggered": 3
+    },
+    "critic_pass_rate": 0.609,
+    "latency_ms": {
+      "p50": 9398,
+      "p95": 28451,
+      "n": 23
+    },
+    "telemetry_records_logged": 23,
+    "llm_call_errors": {
+      "llm": 0,
+      "llm_fast": 0
+    },
+    "used_backup_key": false
+  },
+  "sql_detail": [
+    {
+      "query": "Which sector raised the most total funding?",
+      "route": "analytics",
+      "latency_ms": 8398,
+      "attempts": 2,
+      "first_ok": true,
+      "final_ok": true,
+      "final_executes": true,
+      "validator_passed": false,
+      "retries": 1,
+      "sql": "SELECT sector, SUM(amount_usd) AS total_funding\nFROM startup_funding\nGROUP BY sector\nORDER BY total_funding DESC\nLIMIT 20"
+    },
+    {
+      "query": "Which country has the highest average startup valuation?",
+      "route": "analytics",
+      "latency_ms": 3159,
+      "attempts": 1,
+      "first_ok": true,
+      "final_ok": true,
+      "final_executes": true,
+      "validator_passed": true,
+      "retries": 0,
+      "sql": "SELECT country, AVG(valuation_usd) AS avg_valuation\nFROM startup_funding\nGROUP BY country\nORDER BY avg_valuation DESC\nLIMIT 1"
+    },
+    {
+      "query": "What is the average deal value by sales region?",
+      "route": "analytics",
+      "latency_ms": 7400,
+      "attempts": 2,
+      "first_ok": true,
+      "final_ok": true,
+      "final_executes": true,
+      "validator_passed": true,
+      "retries": 1,
+      "sql": "SELECT region, AVG(deal_value) AS average_deal_value\nFROM sales_pipeline\nGROUP BY region\nLIMIT 20"
+    },
+    {
+      "query": "Which company had the largest single funding round?",
+      "route": "analytics",
+      "latency_ms": 3811,
+      "attempts": 1,
+      "first_ok": true,
+      "final_ok": true,
+      "final_executes": true,
+      "validator_passed": true,
+      "retries": 0,
+      "sql": "SELECT company_name, amount_usd FROM startup_funding WHERE amount_usd = (SELECT MAX(amount_usd) FROM startup_funding) LIMIT 20"
+    },
+    {
+      "query": "How many deals are in each pipeline stage?",
+      "route": "analytics",
+      "latency_ms": 13600,
+      "attempts": 2,
+      "first_ok": true,
+      "final_ok": true,
+      "final_executes": true,
+      "validator_passed": false,
+      "retries": 1,
+      "sql": "SELECT stage, COUNT(*) AS deal_count FROM sales_pipeline GROUP BY stage LIMIT 20"
+    },
+    {
+      "query": "What is the total funding raised by startups in 2024?",
+      "route": "analytics",
+      "latency_ms": 10222,
+      "attempts": 1,
+      "first_ok": true,
+      "final_ok": true,
+      "final_executes": true,
+      "validator_passed": true,
+      "retries": 0,
+      "sql": "SELECT SUM(amount_usd) AS total_funding FROM startup_funding WHERE year = 2024 LIMIT 20"
+    },
+    {
+      "query": "Which sales owner has the highest total value of Closed Won deals?",
+      "route": "analytics",
+      "latency_ms": 28451,
+      "attempts": 2,
+      "first_ok": true,
+      "final_ok": true,
+      "final_executes": true,
+      "validator_passed": false,
+      "retries": 1,
+      "sql": "SELECT owner, SUM(deal_value) AS total_value\nFROM sales_pipeline\nWHERE stage = 'Closed Won'\nGROUP BY owner\nORDER BY total_value DESC\nLIMIT 1"
+    },
+    {
+      "query": "How many deals were closed won?",
+      "route": "analytics",
+      "latency_ms": 3558,
+      "attempts": 1,
+      "first_ok": true,
+      "final_ok": true,
+      "final_executes": true,
+      "validator_passed": true,
+      "retries": 0,
+      "sql": "SELECT COUNT(*) AS closed_won_deals FROM sales_pipeline WHERE stage = 'Closed Won' LIMIT 20"
+    },
+    {
+      "query": "What is the total HealthTech funding by country?",
+      "route": "analytics",
+      "latency_ms": 9398,
+      "attempts": 1,
+      "first_ok": true,
+      "final_ok": true,
+      "final_executes": true,
+      "validator_passed": true,
+      "retries": 0,
+      "sql": "SELECT country, SUM(amount_usd) AS total_funding FROM startup_funding WHERE sector = 'HealthTech' GROUP BY country LIMIT 20"
+    },
+    {
+      "query": "Which investor led the largest seed round?",
+      "route": "analytics",
+      "latency_ms": 26707,
+      "attempts": 2,
+      "first_ok": true,
+      "final_ok": true,
+      "final_executes": true,
+      "validator_passed": true,
+      "retries": 1,
+      "sql": "SELECT investor FROM startup_funding WHERE funding_round = 'Seed' AND amount_usd = (SELECT MAX(amount_usd) FROM startup_funding WHERE funding_round = 'Seed') LIMIT 20"
+    },
+    {
+      "query": "Which product has the most deals in the Negotiation stage?",
+      "route": "analytics",
+      "latency_ms": 26301,
+      "attempts": 2,
+      "first_ok": true,
+      "final_ok": true,
+      "final_executes": true,
+      "validator_passed": false,
+      "retries": 1,
+      "sql": "SELECT product, COUNT(*) AS deal_count\nFROM sales_pipeline\nWHERE stage = 'Negotiation'\nGROUP BY product\nORDER BY deal_count DESC\nLIMIT 1"
+    },
+    {
+      "query": "What is the average Series B round size?",
+      "route": "analytics",
+      "latency_ms": 20864,
+      "attempts": 2,
+      "first_ok": true,
+      "final_ok": true,
+      "final_executes": true,
+      "validator_passed": true,
+      "retries": 1,
+      "sql": "SELECT AVG(amount_usd) AS average_series_b_round_size FROM startup_funding WHERE funding_round = 'Series B' LIMIT 20"
+    },
+    {
+      "query": "List the Indian startups and how much each raised",
+      "route": "analytics",
+      "latency_ms": 28658,
+      "attempts": 2,
+      "first_ok": true,
+      "final_ok": true,
+      "final_executes": true,
+      "validator_passed": false,
+      "retries": 1,
+      "sql": "SELECT company_name, SUM(amount_usd) AS total_raised_usd\nFROM startup_funding\nWHERE country = 'India'\nGROUP BY company_name\nORDER BY total_raised_usd DESC\nLIMIT 20"
+    },
+    {
+      "query": "Which region has the highest total pipeline value?",
+      "route": "analytics",
+      "latency_ms": 26603,
+      "attempts": 2,
+      "first_ok": true,
+      "final_ok": true,
+      "final_executes": true,
+      "validator_passed": false,
+      "retries": 1,
+      "sql": "SELECT region, SUM(deal_value) AS total_value\nFROM sales_pipeline\nGROUP BY region\nORDER BY total_value DESC\nLIMIT 1"
+    },
+    {
+      "query": "How many startups raised funding in 2023?",
+      "route": "analytics",
+      "latency_ms": 9400,
+      "attempts": 1,
+      "first_ok": true,
+      "final_ok": true,
+      "final_executes": true,
+      "validator_passed": true,
+      "retries": 0,
+      "sql": "SELECT COUNT(DISTINCT company_name) AS startup_count FROM startup_funding WHERE year = 2023 LIMIT 20"
+    }
+  ],
+  "rag_detail": [
+    {
+      "query": "What percentage of Fortune 500 firms run ML models in production?",
+      "route": "analytics",
+      "latency_ms": 27672,
+      "validator_passed": false,
+      "retries": 1,
+      "sources": 1
+    },
+    {
+      "query": "How should I combine dense and sparse search results?",
+      "route": "rag",
+      "latency_ms": 5778,
+      "validator_passed": true,
+      "retries": 1,
+      "sources": 3
+    },
+    {
+      "query": "How do you get fault tolerance for agent graphs in production?",
+      "route": "rag",
+      "latency_ms": 3463,
+      "validator_passed": true,
+      "retries": 0,
+      "sources": 4
+    },
+    {
+      "query": "What z-score threshold flags an outlier in ops metrics?",
+      "route": "rag",
+      "latency_ms": 2337,
+      "validator_passed": true,
+      "retries": 0,
+      "sources": 3
+    },
+    {
+      "query": "Should generated SQL be validated before it runs?",
+      "route": "analytics",
+      "latency_ms": 28242,
+      "validator_passed": false,
+      "retries": 1,
+      "sources": 1
+    },
+    {
+      "query": "What latency target should an interactive product meet?",
+      "route": "general",
+      "latency_ms": 5484,
+      "validator_passed": false,
+      "retries": 0,
+      "sources": 0
+    },
+    {
+      "query": "What are the training stages of RLHF?",
+      "route": "general",
+      "latency_ms": 4524,
+      "validator_passed": true,
+      "retries": 0,
+      "sources": 0
+    },
+    {
+      "query": "How can I find which regions have the biggest deals?",
+      "route": "analytics",
+      "latency_ms": 3663,
+      "validator_passed": true,
+      "retries": 0,
+      "sources": 1
+    }
+  ]
+}

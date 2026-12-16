@@ -1,0 +1,27 @@
+{
+  "notebook": "ARIA_Enterprise_Intelligence_Platform.ipynb",
+  "run_at": "2026-12-16 15:22",
+  "retrieval": {
+    "dense (FAISS)": {
+      "hit@1": 0.967,
+      "hit@4(chunks)": 1.0,
+      "mrr": 0.983
+    },
+    "sparse (BM25)": {
+      "hit@1": 0.767,
+      "hit@4(chunks)": 0.9,
+      "mrr": 0.825
+    },
+    "hybrid (RRF)": {
+      "hit@1": 0.967,
+      "hit@4(chunks)": 1.0,
+      "mrr": 0.983
+    },
+    "_meta": {
+      "queries": 30,
+      "docs": 10,
+      "chunks": 16,
+      "k_chunks": 4
+    }
+  }
+}
